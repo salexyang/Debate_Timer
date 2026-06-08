@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Deep Dive Debate Timer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>Digital Deep Dive</h1>
+      </header>
+
+      <section class="topic">
+        <label for="topic-select" class="label">Debate Topic</label>
+        <select id="topic-select" class="topic-select">
+          <option value="">Choose a topic...</option>
+          <option value="Topic 1 (Group 1 For; Group 2 Against): Cloud adoption is a business-model decision, not nearly an IT infrastructure one.">
+            Topic 1: Cloud adoption as business-model decision
+          </option>
+          <option value="Topic 2 (Group 3 For; Group 4 Against): Blockchain's main value lies in coordination, not decentralization.">
+            Topic 2: Blockchain's value in coordination
+          </option>
+          <option value="Topic 3 (Group 5 For; Group 6 Against): Firm should prioritise technological independence over deep integration with external vendors and platforms.">
+            Topic 3: Technological independence over vendor integration
+          </option>
+          <option value="Topic 4 (Group 7 For; Group 8 Against): In the age of generative AI, the ability of output evaluation is more valuable than the ability to creativity in generation.">
+            Topic 4: Output evaluation over creative generation
+          </option>
+          <option value="Topic 5 (Group 9 For; Group 10 Against): AI-driven automation will lead to organisational skill atrophy, undermining firms' competitiveness and resilience over time.">
+            Topic 5: AI automation and organisational skill atrophy
+          </option>
+          <option value="Topic 6 (Group 11 For; Group 12 Against): The future of digital twin depends more on large scale of data than on accurate physics-based modeling.">
+            Topic 6: Digital twins, data scale, and physics modeling
+          </option>
+        </select>
+        <p id="selected-topic" class="selected-topic"></p>
+      </section>
+
+      <section class="panel current" aria-live="polite">
+        <p class="label">Current</p>
+        <p id="segment-name" class="segment-name">For - Round 1</p>
+        <p id="segment-time" class="time">03:00</p>
+      </section>
+
+      <section class="panel next">
+        <p class="label">Next</p>
+        <p id="next-name" class="next-name">Against - Round 1</p>
+      </section>
+
+      <section class="controls">
+        <button id="start-pause-btn" class="btn primary" type="button">Start</button>
+        <button id="next-btn" class="btn" type="button">Next</button>
+        <button id="reset-btn" class="btn" type="button">Reset</button>
+      </section>
+
+      <section class="agenda">
+        <p class="label">Agenda</p>
+        <ol id="agenda-list"></ol>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

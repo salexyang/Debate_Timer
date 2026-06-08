@@ -1,0 +1,207 @@
+:root {
+  --bg: #001b44;
+  --panel: #05245c;
+  --panel-soft: #082f73;
+  --text: #ffffff;
+  --muted: #d7e3f4;
+  --accent: #e31b3f;
+  --accent-warn: #ffca5f;
+  --accent-danger: #ff4d68;
+  --brand-red: #e31b3f;
+  --brand-navy: #001b44;
+  --border: #31558f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Avenir Next", "Gill Sans", "Trebuchet MS", sans-serif;
+  background:
+    linear-gradient(135deg, rgba(227, 27, 63, 0.18), transparent 34%),
+    radial-gradient(circle at top, #08377e 0%, var(--bg) 56%);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.app {
+  width: min(1100px, 100%);
+  background: rgba(0, 27, 68, 0.92);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.35);
+}
+
+.topic {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.topic-select {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 0.75rem;
+  font-size: 1.25rem;
+  padding: 0.75rem 0.9rem;
+}
+
+.topic-select:focus {
+  outline: 2px solid color-mix(in srgb, var(--brand-red) 35%, white 65%);
+  border-color: var(--brand-red);
+}
+
+h1 {
+  margin: 0;
+  margin-top: 0.8rem;
+  text-align: center;
+  font-size: 4rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.selected-topic {
+  margin: 0.8rem auto 0;
+  max-width: 100%;
+  text-align: left;
+  font-size: 2.35rem;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--text);
+  border-left: 0.45rem solid var(--brand-red);
+  padding-left: 0.9rem;
+}
+
+.panel {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.label {
+  margin: 0;
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-red);
+}
+
+.segment-name {
+  margin: 0.35rem 0 0;
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+.time {
+  margin: 0.15rem 0 0;
+  font-size: 8rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--text);
+}
+
+.time.warning {
+  color: var(--accent);
+}
+
+.time.danger {
+  color: var(--accent);
+}
+
+.next-name {
+  margin: 0.35rem 0 0;
+  font-size: 2.25rem;
+  font-weight: 600;
+}
+
+.controls {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.btn {
+  border: 1px solid var(--border);
+  background: var(--panel-soft);
+  color: #ffffff;
+  border-radius: 0.75rem;
+  font-size: 1.65rem;
+  font-weight: 700;
+  padding: 0.8rem 1rem;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: var(--brand-red);
+  border-color: #86142d;
+}
+
+.btn:hover {
+  filter: brightness(1.12);
+}
+
+.agenda {
+  margin-top: 1rem;
+}
+
+.agenda ol {
+  margin: 0.5rem 0 0;
+  padding-left: 1.5rem;
+  font-size: 1.35rem;
+  line-height: 1.45;
+}
+
+.agenda li {
+  margin-bottom: 0.25rem;
+  color: var(--muted);
+}
+
+.agenda li.current {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.agenda li.done {
+  opacity: 0.5;
+}
+
+@media (max-width: 680px) {
+  body {
+    padding: 0.75rem;
+  }
+
+  h1 {
+    font-size: 2.4rem;
+  }
+
+  .selected-topic {
+    font-size: 1.55rem;
+  }
+
+  .segment-name {
+    font-size: 2rem;
+  }
+
+  .time {
+    font-size: 5rem;
+  }
+
+  .next-name {
+    font-size: 1.55rem;
+  }
+
+  .controls {
+    grid-template-columns: 1fr;
+  }
+}
